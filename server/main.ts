@@ -14,6 +14,7 @@ const TYPES: Record<string, string> = {
   '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.webp': 'image/webp',
   '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.svg': 'image/svg+xml', '.ico': 'image/x-icon',
   '.m4a': 'audio/mp4', '.mp3': 'audio/mpeg', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8', '.webmanifest': 'application/manifest+json; charset=utf-8',
+  '.ics': 'text/calendar; charset=utf-8',
 }
 
 const SECURITY: Record<string, string> = {
@@ -49,7 +50,7 @@ function json(res: ServerResponse, status: number, body: unknown) {
 
 function cacheControl(urlPath: string): string {
   if (urlPath.startsWith('/assets/')) return 'public, max-age=31536000, immutable'
-  if (urlPath === '/' || urlPath.endsWith('.html')) return 'no-cache'
+  if (urlPath === '/' || urlPath.endsWith('.html') || urlPath.endsWith('.ics')) return 'no-cache' // .ics giữ tên cố định: đổi giờ/địa điểm thì khách phải nhận ngay bản mới
   return 'public, max-age=604800'
 }
 

@@ -1,9 +1,10 @@
 import { defineConfig } from 'vitest/config'
 import react from '@vitejs/plugin-react'
 import { apiPlugin } from './vite-api-plugin.ts'
+import { calendarPlugin } from './vite-calendar-plugin.ts'
 
 export default defineConfig({
-  plugins: [react(), apiPlugin()],
+  plugins: [react(), apiPlugin(), calendarPlugin()],
   test: {
     environment: 'jsdom',
     globals: true,

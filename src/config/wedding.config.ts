@@ -1,5 +1,6 @@
 import groomQr from '../assets/gift/gift-qr.png' // import (không để trong public/) để file build ra có mã băm trong tên: đổi ảnh là đổi link, Cloudflare/trình duyệt/Zalo không giữ ảnh cũ
 import brideQr from '../assets/gift/gift-qr-bride.png'
+import { events } from './events'
 
 export interface WeddingEvent {
   id: string
@@ -41,19 +42,7 @@ export const wedding = {
     full: 'Thái Thị Phương Lan', first: 'Phương Lan', role: 'Cô dâu', parentsLabel: 'Nhà gái',
     parents: ['Bà Trần Thị Tập'], photo: '6397',
   } satisfies Person,
-  events: [
-    {
-      id: 'vu-quy', title: 'Lễ Vu Quy', side: 'Nhà gái', startsAt: '2026-12-19T11:00:00+07:00',
-      venue: 'Sảnh Amber · Trung Tâm Hội Nghị & Tiệc Cưới Pavilion Tân Sơn Nhất',
-      address: '202 Hoàng Văn Thụ, Phường Đức Nhuận, TP. Hồ Chí Minh',
-      mapsQuery: 'Trung Tâm Hội Nghị & Tiệc Cưới Pavilion Tân Sơn Nhất 202 Hoàng Văn Thụ',
-      mapsUrl: 'https://maps.app.goo.gl/z7U2qxAyy2FA7BeD9',
-    },
-    {
-      id: 'thanh-hon', title: 'Lễ Thành Hôn', side: 'Nhà trai', startsAt: '2026-12-20T11:00:00+07:00', venue: 'Tư gia nhà trai',
-      mapsUrl: 'https://maps.app.goo.gl/L7WrCQHRCs4nhmxz8',
-    },
-  ] satisfies WeddingEvent[],
+  events,
   hero: { landscape: '6457', portrait: '6485' },
   invitation: {
     photo: '7102',

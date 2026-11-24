@@ -10,3 +10,4 @@
 .det .v{font-family:var(--serif);font-size:clamp(24px,2.6vw,34px);line-height:1.2}
 .det .s{color:rgba(250,246,239,.7);font-size:14px;margin-top:6px}
 .ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.cal-alt{display:inline-block;margin-top:14px;font-size:12px;letter-spacing:.08em;color:var(--gold-l);text-decoration:underline;text-underline-offset:3px}

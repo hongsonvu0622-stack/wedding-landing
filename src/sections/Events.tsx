@@ -1,14 +1,19 @@
 import { wedding, type WeddingEvent } from '../config/wedding.config'
 import { useCountdown } from '../hooks/useCountdown'
-import { downloadIcs } from '../lib/ics'
+import { googleCalendarUrl, icsPath, isAppleMobile } from '../lib/ics'
 import { formatEventDate } from '../lib/time'
 
 const pad = (n: number) => String(n).padStart(2, '0')
+const newTab = { target: '_blank', rel: 'noopener noreferrer' } as const
 
 function EventCard({ ev }: { ev: WeddingEvent }) {
   const d = formatEventDate(ev.startsAt)
   const mapsHref = ev.mapsUrl
     ?? (ev.mapsQuery && `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ev.mapsQuery)}`)
+  // iPhone mở thẳng file .ics (bảng "Thêm vào Lịch"); máy khác mở Google Calendar đã điền sẵn sự kiện.
+  const apple = isAppleMobile()
+  const ics = icsPath(ev.id)
+  const google = googleCalendarUrl(ev)
   return (
     <article>
       <div className="k">{ev.title} · {ev.side}</div>
@@ -22,8 +27,12 @@ function EventCard({ ev }: { ev: WeddingEvent }) {
         {mapsHref && (
           <a className="btn" target="_blank" rel="noopener noreferrer" href={mapsHref}>Chỉ đường</a>
         )}
-        <button className="btn" type="button" onClick={() => downloadIcs(ev)}>Thêm vào lịch</button>
+        <a className="btn" {...(apple ? { href: ics } : { href: google, ...newTab })}>Thêm vào lịch</a>
       </div>
+      {/* Dự phòng: trình duyệt trong Zalo/Messenger trên iPhone có thể không mở được file lịch; máy khác dùng Lịch Apple/Outlook thì cần file .ics. */}
+      <a className="cal-alt" {...(apple ? { href: google, ...newTab } : { href: ics, download: `${ev.id}.ics` })}>
+        {apple ? 'Dùng Google Calendar' : 'Lịch Apple / Outlook (.ics)'}
+      </a>
     </article>
   )
 }
