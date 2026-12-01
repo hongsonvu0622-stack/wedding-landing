@@ -8,7 +8,7 @@ function fakeClient(submit: RsvpClient['submit'], wishes: RsvpClient['wishes'] =
 }
 const stubGuest = (name = 'Bạn Ánh Nguyệt') =>
   vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: async () => ({ name }) }))
-const send = () => userEvent.click(screen.getByRole('button', { name: 'Gửi lời chúc' }))
+const send = () => userEvent.click(screen.getByRole('button', { name: 'Gửi xác nhận' }))
 
 beforeEach(() => { window.history.replaceState({}, '', '/4NUV42'); stubGuest() })
 afterEach(() => { vi.unstubAllGlobals() })
@@ -67,7 +67,7 @@ describe('a guest with a personal link', () => {
     let resolve!: () => void
     const submit = vi.fn(() => new Promise<void>((r) => { resolve = r }))
     render(<Rsvp client={fakeClient(submit)} />)
-    await userEvent.dblClick(screen.getByRole('button', { name: 'Gửi lời chúc' }))
+    await userEvent.dblClick(screen.getByRole('button', { name: 'Gửi xác nhận' }))
     expect(submit).toHaveBeenCalledTimes(1)
     resolve()
     expect(await screen.findByText(/Cảm ơn bạn/)).toBeInTheDocument()
@@ -120,7 +120,7 @@ describe('a visitor without a personal link', () => {
   test('is told to use the personal link instead of getting a form that cannot be saved', () => {
     render(<Rsvp client={fakeClient(vi.fn())} />)
     expect(screen.getByText(/đường link riêng/i)).toBeInTheDocument()
-    expect(screen.queryByRole('button', { name: 'Gửi lời chúc' })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Gửi xác nhận' })).toBeNull()
     expect(screen.queryByLabelText('Lời chúc')).toBeNull()
   })
 
@@ -128,7 +128,7 @@ describe('a visitor without a personal link', () => {
     window.history.replaceState({}, '', '/?to=Anh%20Minh')
     render(<Rsvp client={fakeClient(vi.fn())} />)
     expect(screen.getByText(/đường link riêng/i)).toBeInTheDocument()
-    expect(screen.queryByRole('button', { name: 'Gửi lời chúc' })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Gửi xác nhận' })).toBeNull()
   })
 
   test('the wishes wall is still shown', async () => {

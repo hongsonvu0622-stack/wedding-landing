@@ -102,7 +102,7 @@ export function Rsvp({ client }: { client?: RsvpClient }) {
               </div>
               {status === 'error' && <div className="err" role="alert">{FAILURE_TEXT[failure]}</div>}
               <button className="btn solid" type="submit" disabled={status === 'sending'} style={{ justifyContent: 'center' }}>
-                {status === 'sending' ? 'Đang gửi…' : 'Gửi lời chúc'}
+                {status === 'sending' ? 'Đang gửi…' : 'Gửi xác nhận'}
               </button>
             </form>
           </>
